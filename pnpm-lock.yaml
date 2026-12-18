@@ -6,6 +6,9 @@ importers:
   .:
     configDependencies: {}
     packageManagerDependencies:
+      '@pnpm/exe':
+        specifier: 12.9.1
+        version: 12.9.1
       pnpm:
         specifier: 12.9.1
         version: 12.9.1
@@ -89,6 +92,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@pnpm/exe@12.9.1':
+    resolution: {integrity: sha512-TZOVvYq8nwzmw8IR3P1GKZk87tV7vDPCT3oJlL7IhgYNZfLGov4jX0J8RJxuAXxIT3uxg/uiconrLLBv+X5KyA==}
+    engines: {node: '>=18.*'}
+    hasBin: true
+
   pnpm@12.9.1:
     resolution: {integrity: sha512-BrBV//XNINwSeB3hc87TMQzglRvy7GICEaFgRdVETVyTpmMhB2TvKaZTphBFm6A2jw50+E2AxUcjz5Wq57wNbQ==}
     engines: {node: '>=18.*'}
@@ -138,6 +146,23 @@ snapshots:
   '@pnpm/exe.win32-x64@12.9.1':
     optional: true
 
+  '@pnpm/exe@12.9.1':
+    optionalDependencies:
+      '@pnpm/exe.android-arm64': 12.9.1
+      '@pnpm/exe.android-x64': 12.9.1
+      '@pnpm/exe.darwin-arm64': 12.9.1
+      '@pnpm/exe.darwin-x64': 12.9.1
+      '@pnpm/exe.freebsd-x64': 12.9.1
+      '@pnpm/exe.linux-arm64': 12.9.1
+      '@pnpm/exe.linux-arm64-musl': 12.9.1
+      '@pnpm/exe.linux-ppc64': 12.9.1
+      '@pnpm/exe.linux-riscv64': 12.9.1
+      '@pnpm/exe.linux-s390x': 12.9.1
+      '@pnpm/exe.linux-x64': 12.9.1
+      '@pnpm/exe.linux-x64-musl': 12.9.1
+      '@pnpm/exe.win32-arm64': 12.9.1
+      '@pnpm/exe.win32-x64': 12.9.1
+
   pnpm@12.9.1:
     optionalDependencies:
       '@pnpm/exe.android-arm64': 12.9.1
@@ -167,20 +192,20 @@ importers:
   .:
     dependencies:
       '@actual-app/api':
-        specifier: ^26.11.0
-        version: 26.11.0
+        specifier: ^26.12.0
+        version: 26.12.0
       cron:
-        specifier: ^4.4.0
-        version: 4.4.0
+        specifier: ^5.0.0
+        version: 5.0.0
 
 packages:
 
-  '@actual-app/api@26.11.0':
-    resolution: {integrity: sha512-pDBwnbbZfEW0lh0NuiwsLLHSzgclHzRTUywN2P9DKnczNidqUIRoK39fRc4czerCToohuAj/tP+S344irhhKEA==}
+  '@actual-app/api@26.12.0':
+    resolution: {integrity: sha512-Tpzo/yleWR6+Nn3nDT0JET2vwceMG7kRuRy4ZRQ6idIlfOwKCHZwgetfg9GfqUHmV4Ai97UHo3KOnM6kwL5NiA==}
     engines: {node: '>=22'}
 
-  '@actual-app/core@26.11.0':
-    resolution: {integrity: sha512-4+Io7GJJ/TTSCF5nTUKqYy3BqYV8W0eR159d3A0Q1mxpsrBjSDlokiGruoDeuI6V8lDyoccL2+RhH9CLlR6owQ==}
+  '@actual-app/core@26.12.0':
+    resolution: {integrity: sha512-S/upwX/GHMfI0Of5z2nwanScP0FzzHfDgXvfvmVG4QpBRFdTrdRQVK/FMJApzgvzyteM/Pz+4iEY1JhGRHBqkw==}
 
   '@actual-app/crdt@3.1.4':
     resolution: {integrity: sha512-YSNj7kpTHCtJsxsQEks+IfyQOLYBXb4Xjs1Wm8KhSa4DOAcxySrEoFSZS+8h9v46SwMK9wtPfor43pvbaVfrEw==}
@@ -199,8 +224,12 @@ packages:
     peerDependencies:
       '@rschedule/core': ^1.5.0
 
-  '@types/luxon@3.7.1':
-    resolution: {integrity: sha512-H3iskjFIAn5SlJU7OuxUmTEpebK6TKB8rxZShDslBMZJ5u9S//KM1sbdAisiSrqwLQncVjnpi2OK2J51h+4lsg==}
+  '@sqlite.org/sqlite-wasm@3.54.1-build1':
+    resolution: {integrity: sha512-foW427VBLJ3G87bsnvQTZCc9zYe0Fq1wH0pz1I6BlKLKXcArIAyTkHtq0iT2llmhcMQt9T/p6l5PpQQh+6O8uQ==}
+    engines: {node: '>=22'}
+
+  '@types/luxon@3.7.6':
+    resolution: {integrity: sha512-6KSjliQAXK8ZLgFQO4B7iE4Rpf/B3rItzCFuXezBY/XIAGxOdLd7vRNK9/StRPwiS/yJsVbB7HKpW46B8tcEuQ==}
 
   absurd-sql@0.0.54:
     resolution: {integrity: sha512-p+SWTtpRs2t3sXMLxkTyLRZkEzxTv/zG/Bl93wibegLZTGAHGk68SJMWslRWHBGh63ka/ePGTXGHh1117++45Q==}
@@ -215,8 +244,8 @@ packages:
   compare-versions@6.1.1:
     resolution: {integrity: sha512-4hm4VPpIecmlg59CHXnRDnqGplJFrbLG4aFEl5vl6cK1u76ws3LLvX7ikFnTDl5vo39sjWD6AaDPYodJp/NNHg==}
 
-  cron@4.4.0:
-    resolution: {integrity: sha512-fkdfq+b+AHI4cKdhZlppHveI/mgz2qpiYxcm+t5E5TsxX7QrLS1VE0+7GENEk9z0EeGPcpSciGv6ez24duWhwQ==}
+  cron@5.0.0:
+    resolution: {integrity: sha512-Jpg6T2kOff2VbEWuK23gqYT443RSVJobWyk8yWyR4eVQqiYHA8X8EZjQWLqrM0qXFzs+Na2bgqdJmKlM3fnjAA==}
     engines: {node: '>=18.x'}
 
   csv-parse@7.0.3:
@@ -305,19 +334,20 @@ packages:
 
 snapshots:
 
-  '@actual-app/api@26.11.0':
+  '@actual-app/api@26.12.0':
     dependencies:
-      '@actual-app/core': 26.11.0
+      '@actual-app/core': 26.12.0
       '@actual-app/crdt': 3.1.4
       better-sqlite3: 13.0.3
       compare-versions: 6.1.1
       uuid: 14.0.3
 
-  '@actual-app/core@26.11.0':
+  '@actual-app/core@26.12.0':
     dependencies:
       '@jlongster/sql.js': 1.6.7
       '@rschedule/core': 1.5.0
       '@rschedule/standard-date-adapter': 1.5.0(@rschedule/core@1.5.0)
+      '@sqlite.org/sqlite-wasm': 3.54.1-build1
       absurd-sql: 0.0.54
       better-sqlite3: 13.0.3
       csv-parse: 7.0.3
@@ -348,7 +378,9 @@ snapshots:
     dependencies:
       '@rschedule/core': 1.5.0
 
-  '@types/luxon@3.7.1': {}
+  '@sqlite.org/sqlite-wasm@3.54.1-build1': {}
+
+  '@types/luxon@3.7.6': {}
 
   absurd-sql@0.0.54:
     dependencies:
@@ -364,9 +396,9 @@ snapshots:
 
   compare-versions@6.1.1: {}
 
-  cron@4.4.0:
+  cron@5.0.0:
     dependencies:
-      '@types/luxon': 3.7.1
+      '@types/luxon': 3.7.6
       luxon: 3.7.2
 
   csv-parse@7.0.3: {}
